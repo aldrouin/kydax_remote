@@ -39,6 +39,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
           # run.sh uses bashio (with-contenv shebang); check as bash, allow sourced externals
           shellcheck --shell=bash --external-sources --exclude=SC1008 frpc-tunnel/run.sh
+          shellcheck --shell=bash frpc-tunnel/rotate.sh
 
   addon-lint:
     runs-on: ubuntu-latest
