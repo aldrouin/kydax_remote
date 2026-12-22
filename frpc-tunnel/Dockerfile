@@ -22,10 +22,10 @@ RUN apk add --no-cache curl \
     && echo "${FRP_SHA}  /tmp/${TARBALL}" | sha256sum -c - \
     && tar xzf "/tmp/${TARBALL}" -C /tmp \
     && install -m 0755 "/tmp/frp_${FRP_VERSION}_linux_${FRP_ARCH}/frpc" /usr/local/bin/frpc \
-    && rm -rf /tmp/frp_* \
-    && apk del curl
+    && rm -rf /tmp/frp_*
 
 COPY run.sh /run.sh
-RUN chmod a+x /run.sh
+COPY rotate.sh /rotate.sh
+RUN chmod a+x /run.sh /rotate.sh
 
 CMD [ "/run.sh" ]

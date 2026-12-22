@@ -19,6 +19,7 @@ Assistant, and you open its full UI from `https://<venue>.ha.<domain>`.
    - `subdomain` — the venue's subdomain
    - `local_host` / `local_port` — leave `homeassistant` / `8123`
    - `use_wss` — enable only if the venue blocks outbound 7000 (rides 443)
+   - `portal_url` — `https://portal.<base>` so the add-on can rotate the token
 4. Start the add-on. The venue shows **Connected** in the portal.
 
 ## Required Home Assistant setting
@@ -38,7 +39,9 @@ Without it, HA rejects the proxied requests with "400: Bad Request".
 ## Security notes
 
 - The token is per-venue and revocable from the portal; revoking drops the
-  live tunnel. Keep strong Home Assistant user passwords — the portal login
+  live tunnel. With `portal_url` set, the add-on rotates the token itself:
+  it authenticates with the current token, stores the next one, and
+  reconnects. Keep strong Home Assistant user passwords — the portal login
   and HA's own login are two independent layers.
 - Container/Core HA installs (no Supervisor) can't use this add-on; use the
   `docker/` compose sidecar in this repo instead.
