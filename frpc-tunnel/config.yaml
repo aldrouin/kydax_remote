@@ -1,5 +1,5 @@
 name: Kydax Tunnel
-version: "0.2.0"
+version: "0.2.1"
 slug: frpc_tunnel
 description: >-
   Outbound tunnel to the Kydax remote-access portal. Exposes this Home
@@ -11,7 +11,7 @@ arch:
 init: false
 options:
   server_addr: ""
-  server_port: 7000
+  server_port: 443
   user: ""
   token: ""
   subdomain: ""
