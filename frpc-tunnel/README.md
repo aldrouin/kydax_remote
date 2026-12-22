@@ -2,7 +2,7 @@
 
 Home Assistant add-on that opens an **outbound** tunnel to the Kydax
 remote-access portal ("the brain"). The portal can then reach this Home
-Assistant, and you open its full UI from `https://<venue>.ha.<domain>`.
+Assistant, and you open its full UI from `https://<venue>.<base>`.
 **No ports are opened on the venue network** — frpc only dials out.
 
 ## Install
@@ -12,13 +12,13 @@ Assistant, and you open its full UI from `https://<venue>.ha.<domain>`.
 2. Install **Kydax Tunnel**.
 3. In the portal (Administration → new venue) copy the generated settings
    into the add-on **Configuration**:
-   - `server_addr` — the brain's address (e.g. `ha.example.com`)
-   - `server_port` — usually `7000`
+   - `server_addr` — `tunnel.<base>` (e.g. `tunnel.kydax.codeitsimple.com`)
+   - `server_port` — `443`
    - `user` — the venue id from the portal
    - `token` — the one-time token (shown once)
    - `subdomain` — the venue's subdomain
    - `local_host` / `local_port` — leave `homeassistant` / `8123`
-   - `use_wss` — enable only if the venue blocks outbound 7000 (rides 443)
+   - `use_wss` — leave off; the platform tunnel already uses TLS on 443
    - `portal_url` — `https://portal.<base>` so the add-on can rotate the token
 4. Start the add-on. The venue shows **Connected** in the portal.
 
